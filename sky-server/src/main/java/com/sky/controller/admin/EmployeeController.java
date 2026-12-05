@@ -85,5 +85,10 @@ public class EmployeeController {
         return Result.success(pageResult);
     }
 
+    @PostMapping("/status/{status}")
+    public Result update(@PathVariable Integer status,long id){
+        employeeService.update(status,id);
+        return Result.success();
+    }
 
 }
