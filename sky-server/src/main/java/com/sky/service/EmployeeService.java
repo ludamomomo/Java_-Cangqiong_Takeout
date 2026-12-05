@@ -34,4 +34,8 @@ public interface EmployeeService {
      * @param id
      */
     void update(Integer status, long id);
+
+    Employee search(long id);
+
+    void modifyUser(EmployeeDTO employeeDTO);
 }

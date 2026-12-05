@@ -86,9 +86,23 @@ public class EmployeeController {
     }
 
     @PostMapping("/status/{status}")
+    @ApiOperation("启用禁用")
     public Result update(@PathVariable Integer status,long id){
         employeeService.update(status,id);
         return Result.success();
     }
 
+    @GetMapping("/{id}")
+    @ApiOperation("根据id查询人员")
+    public Result<Employee> getUserById(@PathVariable long id){
+        Employee employee = employeeService.search(id);
+        return Result.success(employee);
+    }
+
+    @PutMapping
+    @ApiOperation("修改人员")
+    public Result modifyUser(@RequestBody EmployeeDTO employeeDTO){
+        employeeService.modifyUser(employeeDTO);
+        return Result.success();
+    }
 }
